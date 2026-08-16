@@ -1,75 +1,211 @@
-# ── Python ─────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────
+# Python
+# ─────────────────────────────────────────────────────────
 __pycache__/
 *.py[cod]
 *$py.class
+*.so
+*.egg
 *.egg-info/
 .eggs/
 build/
 dist/
-*.so
 .Python
+.pyre/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .pytype/
+.htmlcov/
 htmlcov/
 .coverage
 .coverage.*
 coverage.xml
 *.cover
+.hypothesis/
 .tox/
 nox/
-.hypothesis/
+.mxenv/
+.mxenv.tar.gz
+.venv.tmp/
+.env.dist/
+cache/
+.pip-8/
+src/app_cython_mod.so
 
-# ── Ambiente virtual ───────────────────────────────────
+# ── Ambientes virtuais ──────────────────────────────────
 venv/
 env/
 .venv/
+ENV/
 env.bak/
 venv.bak/
+.venvs/
+virtualenv/
 
-# ── Node / Frontend ────────────────────────────────────
+# ─────────────────────────────────────────────────────────
+# Node / Frontend
+# ─────────────────────────────────────────────────────────
 node_modules/
-frontend/dist/
-dist/
-out/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.lerna/
+*.log
+.eslintcache
+.eslintcache/
+.stylelintcache
+.terser-cache/
+.pnp
+.pnp.js
+.pnp.cjs
+.pnp.mjs
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+.yarn/cache/
+.yarn/unplugged/
+.yarn/build-state.yml
+.yarn/install-state.gz
 .pnpm-debug.log*
 .vite/
 
-# ── Variáveis de ambiente / segredos ───────────────────
+# ── Frontend: builds e dev ──────────────────────────────
+dist/
+dist-ssr/
+*.local
+coverage/
+coverage.*
+__screenshots__/
+test-results/
+playwright-report/
+cypress/videos/
+cypress/screenshots/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*.orig
+.turbo/
+.webpack/
+.rollup.cache/
+tsbuildinfo/
+
+# ─────────────────────────────────────────────────────────
+# Variáveis de ambiente / segredos
+# ─────────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
 *.pem
 *.key
+*.p12
+*.pfx
+*.crt
+*.cer
+secrets/
+credentials.json
+service-account.json
+*.pem.key
 
-# ── Bases de dados ─────────────────────────────────────
+# ─────────────────────────────────────────────────────────
+# Bases de dados / dados
+# ─────────────────────────────────────────────────────────
 *.db
+*.db-journal
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
-*.db-journal
+*.sqlitedb
+*.sqlite-journal
+*.mdb
+*.ldb
 backend/uploads/
 
-# ── Ficheiros gerados / exportações ────────────────────
-*.log
+# ─────────────────────────────────────────────────────────
+# Ficheiros gerados / exportações
+# ─────────────────────────────────────────────────────────
 *.csv
 !frontend/public/**/*.csv
+!backend/tests/**/*.csv
 *.xlsx
+*.xls
 *.pdf
+*.parquet
+*.feather
+*.arrow
+*.joblib
+*.pkl
+*.pickle
+*.zip
+*.tar
+*.gz
+*.rar
+*.7z
 
-# ── IDE / Editores ─────────────────────────────────────
+# ─────────────────────────────────────────────────────────
+# Jupyter / Notebooks
+# ─────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*_nbconvert_*.html
+*.ipynb_checkpoints/
+*.nbstata
+*.ipynb_timestamps
+
+# ─────────────────────────────────────────────────────────
+# IDE / Editores
+# ─────────────────────────────────────────────────────────
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 *.vscode
+.project
+.classpath
+.settings/
+.workspace
+*.launch
+*.sublime-project
+*.sublime-workspace
+.history/
+*.pyproj
+*.pydevproject
 
-# ── Sistema operativo ──────────────────────────────────
+# ─────────────────────────────────────────────────────────
+# Sistema operativo
+# ─────────────────────────────────────────────────────────
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 Thumbs.db
-Desktop.ini
+Thumbs.db:encryptable
 *.tmp
+*.temp
+*~
+*.log
+*.bak
+*.old
+
+# ─────────────────────────────────────────────────────────
+# Docker / CI
+# ─────────────────────────────────────────────────────────
+.docker/
+*.pid
+*.seed
+*.pid.lock
+.core
+.env.local
+.env.production
+.env.staging
