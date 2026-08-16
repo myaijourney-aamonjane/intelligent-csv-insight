@@ -32,8 +32,13 @@ nox/
 cache/
 .pip-8/
 src/app_cython_mod.so
+.pdm-python/
+.pdm-build/
+.specs/
+.install.python3/
+*.pyc
 
-# ── Ambientes virtuais ──────────────────────────────────
+# ───────────── Ambientes virtuais ────────────────────────
 venv/
 env/
 .venv/
@@ -42,10 +47,13 @@ env.bak/
 venv.bak/
 .venvs/
 virtualenv/
+.eggs/
+.installed.cfg
+.python-version
+.direnv/
+.envrc
 
-# ─────────────────────────────────────────────────────────
-# Node / Frontend
-# ─────────────────────────────────────────────────────────
+# ───────────── Node / Frontend ──────────────────────────
 node_modules/
 npm-debug.log*
 yarn-debug.log*
@@ -71,9 +79,23 @@ yarn-error.log*
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnpm-debug.log*
+.pnpm-store/
 .vite/
+.npm/
+npm-cache/
+bower_components/
+jspm_packages/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+.nuxt/
+.cache/
+output/
+.next/
+out/
 
-# ── Frontend: builds e dev ──────────────────────────────
+# ───────────── Frontend: builds e dev ────────────────────
 dist/
 dist-ssr/
 *.local
@@ -84,26 +106,29 @@ test-results/
 playwright-report/
 cypress/videos/
 cypress/screenshots/
-.vscode/*
-!.vscode/extensions.json
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-*.orig
 .turbo/
 .webpack/
 .rollup.cache/
 tsbuildinfo/
+*.tsbuildinfo
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+eslint-report.json
+jsconfig.json.tsbuildinfo
 
-# ─────────────────────────────────────────────────────────
-# Variáveis de ambiente / segredos
-# ─────────────────────────────────────────────────────────
+# ───────────── Variáveis de ambiente / segredos ─────────
 .env
 .env.*
 !.env.example
+!.env.sample
+.env.local
+.env.production
+.env.staging
+.env.development
+.env.test
+.env.production.local
+.env.development.local
+.env.test.local
 *.pem
 *.key
 *.p12
@@ -114,10 +139,20 @@ secrets/
 credentials.json
 service-account.json
 *.pem.key
+*.keystore
+*.jks
+*.jks.key
+*.id_rsa
+*.id_ed25519
+*.gpg
+*.asc
+*.pub.backup
+.vault/
+vault.yml
+vault.yaml
+ansible-vault.yml
 
-# ─────────────────────────────────────────────────────────
-# Bases de dados / dados
-# ─────────────────────────────────────────────────────────
+# ───────────── Bases de dados / dados ───────────────────
 *.db
 *.db-journal
 *.db-wal
@@ -128,14 +163,22 @@ service-account.json
 *.sqlite-journal
 *.mdb
 *.ldb
-backend/uploads/
+backend/uploads/*
+!backend/uploads/**/*.csv
+!backend/uploads/**/*.json
+!backend/uploads/**/*.xlsx
+*.dump
+*.dmp
+*.bak.db
+*.data
+*.backup
+*.ndjson.gz
 
-# ─────────────────────────────────────────────────────────
-# Ficheiros gerados / exportações
-# ─────────────────────────────────────────────────────────
+# ───────────── Ficheiros gerados / exportações ──────────
 *.csv
 !frontend/public/**/*.csv
 !backend/tests/**/*.csv
+!backend/uploads/**/*.csv
 *.xlsx
 *.xls
 *.pdf
@@ -150,21 +193,28 @@ backend/uploads/
 *.gz
 *.rar
 *.7z
+*.bz2
+*.xz
+*.zst
+*.lz4
+*.iso
+*.img
 
-# ─────────────────────────────────────────────────────────
-# Jupyter / Notebooks
-# ─────────────────────────────────────────────────────────
+# ───────────── Jupyter / Notebooks ──────────────────────
 .ipynb_checkpoints/
 *_nbconvert_*.html
 *.ipynb_checkpoints/
 *.nbstata
 *.ipynb_timestamps
+*.nbconvert.ipynb
 
-# ─────────────────────────────────────────────────────────
-# IDE / Editores
-# ─────────────────────────────────────────────────────────
+# ───────────── IDE / Editores ───────────────────────────
 .idea/
 .vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
 *.swp
 *.swo
 *~
@@ -179,10 +229,20 @@ backend/uploads/
 .history/
 *.pyproj
 *.pydevproject
+.vim/
+*.vim
+.vscode-test/
+.fleet/
+*.iml
+*.ipr
+*.iws
+.cursor/
+.claude/
+.zed/
+nvim/
+.history.tmp
 
-# ─────────────────────────────────────────────────────────
-# Sistema operativo
-# ─────────────────────────────────────────────────────────
+# ───────────── Sistema operativo ────────────────────────
 .DS_Store
 .DS_Store?
 ._*
@@ -197,15 +257,25 @@ Thumbs.db:encryptable
 *.log
 *.bak
 *.old
+desktop.ini
+$RECYCLE.BIN/
+.DocumentRevisions-V100
+.fseventsd
+.Trash-*
+.AppleDouble
+.LSOverride
+Icon?
+*.swatch
+.lock
+*.lock
+.DS_Store.stash
 
-# ─────────────────────────────────────────────────────────
-# Docker / CI
-# ─────────────────────────────────────────────────────────
+# ───────────── Docker / CI ──────────────────────────────
 .docker/
 *.pid
 *.seed
 *.pid.lock
 .core
-.env.local
-.env.production
-.env.staging
+Dockerfile.dev
+docker-compose.override.yml
+.dockerignore.lock
