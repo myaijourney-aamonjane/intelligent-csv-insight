@@ -176,9 +176,6 @@ backend/uploads/*
 
 # ───────────── Ficheiros gerados / exportações ──────────
 *.csv
-!frontend/public/**/*.csv
-!backend/tests/**/*.csv
-!backend/uploads/**/*.csv
 *.xlsx
 *.xls
 *.pdf
