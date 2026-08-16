@@ -1,1 +1,75 @@
+# ── Python ─────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.tox/
+nox/
+.hypothesis/
+
+# ── Ambiente virtual ───────────────────────────────────
+venv/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# ── Node / Frontend ────────────────────────────────────
+node_modules/
+frontend/dist/
+dist/
+out/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+.vite/
+
+# ── Variáveis de ambiente / segredos ───────────────────
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── Bases de dados ─────────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+backend/uploads/
+
+# ── Ficheiros gerados / exportações ────────────────────
+*.log
+*.csv
+!frontend/public/**/*.csv
+*.xlsx
+*.pdf
+
+# ── IDE / Editores ─────────────────────────────────────
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.vscode
+
+# ── Sistema operativo ──────────────────────────────────
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp

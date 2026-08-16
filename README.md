@@ -1,152 +1,318 @@
-# 🤖 EDA Baseada em Agentes Inteligentes (LangChain + Gemini + Streamlit)
+# CSV Insight AI Platform
 
-## 🧠 Visão Geral
-Esta aplicação implementa uma **Análise Exploratória de Dados (EDA)** assistida por **agentes de IA especializados**.  
-Cada agente é responsável por uma tarefa específica da exploração de dados (estatísticas, gráficos, correlações, anomalias e recomendações), todos coordenados por um **Orchestrator** que utiliza **LLM (Gemini)** para compreender a intenção do utilizador e acionar o agente adequado.
+Plataforma inteligente de análise de ficheiros **CSV** com arquitetura **multi-agente** baseada em **FastAPI**, **LangChain**, **SQLite** e **React (Vite + TypeScript)**.
 
----
-
-## 🧩 Arquitetura
-- **Streamlit** → Interface interativa para upload, perguntas e exibição de resultados.
-- **LangChain + Gemini** → Processamento de linguagem natural e interpretação semântica das perguntas.
-- **Agentes Inteligentes** → Módulos especializados:  
-  - `AnalystAgent` → Estatísticas descritivas.  
-  - `VisualizerAgent` → Gráficos interativos (Plotly).  
-  - `PatternAgent` → Correlações e padrões.  
-  - `AnomalyAgent` → Detecção de outliers (IQR).  
-  - `AdvisorAgent` → Resumos, recomendações e conclusões.  
-- **SQLite** → Armazenamento do histórico de interações (perguntas e respostas).
+O sistema permite importar datasets (ZIP com múltiplos CSVs + Data Dictionary opcional), compreender automaticamente a estrutura dos dados, e responder a perguntas em linguagem natural com respostas enriquecidas: texto, tabelas, gráficos e insights automáticos — tudo orquestrado por uma equipa de agentes de IA.
 
 ---
 
-## ⚙️ Instalação e Configuração
+## 🎓 Sobre o Projeto
 
-### 1️⃣ Clonar o repositório
+Este projeto foi desenvolvido no âmbito de um curso de especialização, conforme os seguintes dados:
+
+| Campo | Detalhe |
+|-------|---------|
+| **Curso** | InsurMinds — Inteligência Artificial Aplicada a Seguros |
+| **Empresa** | Instituto de Inteligência Artificial I2A2 |
+| **Desafio** | Desafio 4 — Inteligência para Consulta de Arquivos CSV |
+| **Grupo** | IA Journey |
+| **Participante** | Arsénio António Monjane |
+| **Email** | monjearse@hotmail.com |
+| **Data** | 16-08-2026 |
+
+---
+
+## 🧠 Funcionalidades
+
+### 📥 Importação Inteligente
+- Upload de ficheiros **ZIP** com múltiplos CSVs e um **Data Dictionary** opcional.
+- Validação e extração automática (Upload Agent) com contagem de linhas por *streaming*.
+- Geração automática de metadados ricos: tipos semânticos das colunas, valores mais frequentes e descrições.
+- Síntese automática de um **Dicionário de Dados** quando o dataset não possui um original (Dictionary Generator Agent).
+
+### 💬 Consultas em Linguagem Natural
+- Conversão da pergunta do utilizador numa **intenção de análise estruturada** (agregações, filtros, agrupamentos, rankings, tendências).
+- Execução de análise Python/Pandas com *fallback* robusto para operações padrão.
+- Respostas em múltiplos formatos: **texto**, **tabelas descritivas**, **gráficos** (bar/linha) e **KPIs**.
+- **Insights automáticos**: 2-3 observações acionáveis em português geradas por IA.
+- **Perguntas sugeridas** contextualizadas ao dataset (com botão para regenerar).
+- **Cache in-memory** para responder instantaneamente a consultas idênticas.
+- Exportação da consulta para **PDF** e **Excel**.
+
+### 📊 Visualização de Datasets
+- Exploração dos dados brutos com **paginação** (50 linhas/página).
+- Deteção automática de **relações entre tabelas** (multi-table) a partir das colunas-chave.
+
+### 🗂️ Histórico
+- Registo de todas as consultas realizadas com resumo, tipo de resposta e duração.
+- Consulta e eliminação de entradas do histórico.
+
+### 🧭 Dashboard
+- Visão geral com KPIs: datasets carregados, ficheiros, total de registos e última atualização.
+- Lista de **Datasets Recentes** com ações rápidas (consultar, ver dados, eliminar).
+
+### ⚙️ Definições & Observabilidade
+- **Modelos de IA por Agente**: atribuição de modelos LLM gratuitos (Llama 3.3 70B, Qwen 2.5 72B, Gemini 2.0 Flash, DeepSeek R1, Mistral Small) a cada agente.
+- **Métricas & Observabilidade**: latência média, execuções totais, cache hit rate, tokens consumidos e histórico das últimas execuções.
+- **Estado dos Agentes**: tabela com o estado de saúde de cada agente (Ligado / Disponível / Erro / Desligado), modelo atribuído, atividade nas últimas 24h e recomendações.
+
+### 📜 Logs do Sistema
+- Auditoria completa de eventos, erros e sucessos com **cores por nível** (sucesso-verde, info-azul, aviso-laranja, erro/crítico-vermelho).
+- **Filtros**: por tipo, intervalo de datas, pesquisa livre em mensagem/traceback.
+- **Paginação** (25 registos/página) e **exportação CSV**.
+- **Insights de diagnóstico** com recomendações acionáveis para os erros mais frequentes.
+
+### 🔐 Autenticação Multi-Utilizador
+- Registo e login de utilizadores com **JWT**.
+- Workspaces: ambientes separados por utilizador para organizar datasets.
+
+### 🌗 Experiência de Utilizador
+- Tema **claro/escuro** alternável.
+- Menu lateral **colapsável**, toasts de notificação e skeletons de carregamento.
+- Interface totalmente em **português**.
+
+---
+
+## 🏗️ Arquitetura
+
+### Visão Geral
+
+```
+┌─────────────────────────────┐         ┌──────────────────────────────┐
+│        Frontend (React)     │  HTTP   │         Backend (FastAPI)     │
+│  Vite + TypeScript + Tailwind│ ─────► │  Uvicorn · port 8000           │
+│  React Query · Recharts      │  JSON   │  Rotas REST + SSE (chat)      │
+└─────────────────────────────┘         └──────────────────────────────┘
+                                                   │
+                                    ┌──────────────┴──────────────┐
+                                    │      Camada de Agentes      │
+                                    │      (backend/app/agents)   │
+                                    └──────────────┬──────────────┘
+                                                   │ asyncio.to_thread
+                                    ┌──────────────┴──────────────┐
+                                    │  LLMs gratuitos via OpenRouter│
+                                    │  (ChatOpenAI / LangChain)     │
+                                    └─────────────────────────────┘
+                                                   │
+                                    ┌──────────────┴──────────────┐
+                                    │       SQLite (AIO)           │
+                                    │  datasets · sessions · logs  │
+                                    └─────────────────────────────┘
+```
+
+### Pipeline de Agentes (Consulta)
+
+```
+Upload do ZIP
+    │
+    ├── UploadAgent.run()              (valida ZIP, identifica CSVs e Data Dictionary)
+    │
+    └── DataUnderstandingAgent.run()   (infere tipos semânticos, top_values, relações)
+            └── DictionaryGeneratorAgent.run()  (sintetiza dicionário via LLM se ausente)
+                                                        │
+                                    (metadados enriquecidos na BD)
+                                                        ▼
+Pergunta do utilizador
+    │
+    └── run_query_crew()   (verificação do cache in-memory → miss: asyncio.to_thread)
+            │
+            ├── [1] QueryInterpretationAgent.run()   (AnalysisIntent via Pydantic/Structured Output)
+            ├── [2] DataAnalysisAgent.run()          (geração de código Python/Pandas + fallback)
+            ├── [3] VisualizationAgent.run()         (texto | tabela | gráfico | KPI)
+            └── [4] InsightAgent.run()               (estatísticas globais + observações LLM)
+```
+
+### Como Funciona a Orquestração (`crew.py`)
+
+A orquestração das consultas é feita em `backend/app/agents/crew.py`, na função `run_query_crew`, que coordena os 4 agentes em sequência:
+
+1. **Verificação de cache** — gera uma chave SHA-256 (`dataset_id + pergunta`) e, se já existir no `QUERY_CACHE` in-memory, devolve a resposta sem chamar LLMs.
+2. **QueryInterpretationAgent** — converte a pergunta em `AnalysisIntent` (Pydantic / *structured output*).
+3. **DataAnalysisAgent** — gera e executa código Python/Pandas para a análise.
+4. **VisualizationAgent** — decide o formato de output (texto, tabela, gráfico, KPI).
+5. **InsightAgent** — calcula estatísticas globais e gera observações LLM.
+6. **Agregação** — o resultado (`content`, `response_type`, `chart_data`, `table_data`, `insights`) é guardado no cache e devolvido.
+
+**Técnicas utilizadas:**
+
+- **`asyncio.to_thread`** — cada agente síncrono corre numa thread, mantendo a resposta assíncrona sem bloquear o event loop.
+- **Métricas por agente** — cada passo regista latência, tokens e estado de cache em `AgentMetricLog` via `_record_metric`.
+- **Logs estruturados** — falhas são gravadas como `CRITICAL` em `system_logs` com traceback completo.
+- **Cache com eviction** — quando o `QUERY_CACHE` atinge 200 itens, o mais antigo é removido.
+
+No upload, outro mini-pipeline (`upload_service.py`) orquestra `UploadAgent` → `DataUnderstandingAgent` (→ `DictionaryGeneratorAgent`).
+
+### Camadas do Backend (`backend/app/`)
+
+| Camada | Descrição |
+|--------|-----------|
+| `routers/` | Endpoints REST: `auth`, `workspaces`, `upload`, `datasets`, `sessions`, `chat` (SSE), `history`, `settings`, `logs`, `agent_status` |
+| `agents/` | 8 agentes de IA + orquestrador `crew.py` |
+| `services/` | `upload_service`, `log_service`, `multi_table_service`, `pdf_generator`, `suggestion_service` |
+| `models/` | Modelos SQLAlchemy: `User`, `Workspace`, `Dataset`, `ChatSession`, `Message`, `QueryHistory`, `AgentModelSetting`, `AgentMetricLog`, `SystemLog` |
+| `repositories/` | Padrão de acesso a dados (ex.: `SQLiteDatasetRepository`) |
+| `schemas/` | Schemas Pydantic de entrada/saída |
+| `core/` | `security.py` (hashing de palavras-passe + JWT) |
+| `config.py` | Configuração via `pydantic-settings` / `.env` |
+
+### Camadas do Frontend (`frontend/src/`)
+
+| Camada | Descrição |
+|--------|-----------|
+| `pages/` | `Dashboard`, `ImportData`, `IntelligentQuery`, `DatasetView`, `History`, `Logs`, `Settings`, `Login` |
+| `components/` | `ConfirmDialog`, `Toast`, `Skeleton` (reutilizáveis) |
+| `layouts/` | `AppShell` (sidebar + appbar + workspace selector) |
+| `contexts/` | `AuthContext` (JWT + workspaces), `ThemeContext` (claro/escuro) |
+| `services/` | `api.ts` (cliente Axios com interceptor de token Bearer) |
+
+---
+
+## 🛠️ Stack Tecnológico
+
+| Camada | Tecnologias |
+|--------|-------------|
+| **Backend** | FastAPI · Uvicorn · SQLAlchemy (async) · aiosqlite · Pydantic · pandas · numpy |
+| **IA / LLM** | LangChain · ChatOpenAI (OpenRouter) · Pydantic Structured Output |
+| **Autenticação** | PyJWT · passlib · bcrypt |
+| **Frontend** | React 19 · Vite · TypeScript · Tailwind CSS · TanStack Query · Recharts · Axios · React Router |
+
+---
+
+## 🚀 Como Iniciar o Projeto
+
+### Pré-requisitos
+- **Python 3.10+**
+- **Node.js 18+** e npm
+- Uma chave de API **OpenRouter** (obrigatória para os agentes LLM)
+
+### Configuração (primeira vez)
+
+1. Instale as dependências do backend:
+   ```bash
+   cd backend
+   python -m venv venv
+   venv\Scripts\activate          # Windows
+   pip install -r requirements.txt
+   ```
+
+2. Configure a chave de API no ficheiro `backend/.env`:
+   ```env
+   OPENROUTER_API_KEY=sua_chave_aqui
+   OPENROUTER_MODEL=google/gemini-2.5-flash
+   SQLITE_DB=csv_insight.db
+   UPLOAD_DIR=uploads
+   MAX_UPLOAD_SIZE_MB=200
+   CORS_ORIGINS=http://localhost:5173
+   ```
+
+3. Instale as dependências do frontend:
+   ```bash
+   cd frontend
+   npm install
+   ```
+
+### Arranque (comando único)
+
+Na raiz do projeto, execute:
+
 ```bash
-git clone https://github.com/teu_usuario/eda-agentes.git
-cd eda-agentes
+python start.py
 ```
 
-### 2️⃣ Instalar dependências
+*(alternativa: `npm start`)*
+
+O script orquestra automaticamente:
+1. **Backend FastAPI** — ativa `backend/venv`, inicia o Uvicorn com *live reload* na porta **8000**.
+2. **Frontend React** — inicia o servidor de desenvolvimento Vite na porta **5173**.
+
+### Arranque manual (serviços separados)
+
 ```bash
-pip install -r requirements.txt
+# Terminal 1 — Backend
+cd backend
+venv\Scripts\activate
+uvicorn app.main:app --reload --port 8000
+
+# Terminal 2 — Frontend
+cd frontend
+npm run dev
 ```
 
-### 3️⃣ Configurar variáveis de ambiente
+### Arranques alternativos
+- **Windows Batch:** `start.bat`
+- **PowerShell:** `.\start.ps1`
 
-#### Localmente (`.env`)
+---
+
+## 🌐 URLs de Acesso
+
+| Serviço | URL |
+|---------|-----|
+| **Interface Frontend (UI)** | [http://localhost:5173](http://localhost:5173) |
+| **API Backend** | [http://127.0.0.1:8000](http://127.0.0.1:8000) |
+| **Documentação Swagger** | [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs) |
+| **Health Check** | [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) |
+
+---
+
+## 🛑 Como Encerrar
+
+Prima `Ctrl + C` na janela do terminal para parar ambos os servidores simultaneamente.
+
+---
+
+## ✅ Testes
+
+O backend inclui testes de regressão (pytest):
+
 ```bash
-GEMINI_API_KEY="AIxxxx"
-GEMINI_MODEL="gemini-2.0-flash-exp"
-SQLITE_DB="relatorios_nf.db"
-LANG="pt"
-```
-
-#### No Streamlit Cloud (`st.secrets` - formato TOML)
-```toml
-GEMINI_API_KEY = "AIxxxx"
-GEMINI_MODEL = "gemini-2.0-flash-exp"
-SQLITE_DB = "relatorios_nf.db"
-LANG = "pt"
+cd backend
+venv\Scripts\activate
+python -m pytest tests -q
 ```
 
 ---
 
-## 🚀 Execução Local
-```bash
-streamlit run app_eda.py
-```
-A aplicação será aberta em: [http://localhost:8501](http://localhost:8501)
-
----
-
-## ☁️ Deploy no Streamlit Cloud
-
-1. Fazer **push** do projeto para o GitHub.  
-2. No [Streamlit Cloud](https://share.streamlit.io), criar uma nova app:  
-   - **Main file path:** `app_eda.py`  
-   - **Branch:** `main`  
-3. Adicionar as chaves em **Settings → Secrets** (ver formato TOML acima).  
-4. Clicar em **Deploy**.
-
----
-
-## 🗂 Estrutura do Projeto
+## 🗂️ Estrutura do Projeto
 
 ```
-eda-agentes/
-│
-├── app_eda.py               # Interface principal Streamlit
-├── requirements.txt
-├── .env                     # Configuração local (ignorado pelo Git)
-├── eda_agents/
-│   ├── orchestrator.py
-│   ├── analyst_agent.py
-│   ├── visualizer_agent.py
-│   ├── pattern_agent.py
-│   ├── anomaly_agent.py
-│   └── advisor_agent.py
-│
-├── memory/
-│   ├── memory.py
-│
-└── utils_eda.py
+CSV Insight AI/
+├── backend/
+│   ├── app/
+│   │   ├── agents/          # Agentes de IA + orquestrador (crew)
+│   │   ├── core/            # Segurança (JWT, hashing)
+│   │   ├── models/          # Modelos SQLAlchemy
+│   │   ├── repositories/    # Padrão de acesso a dados
+│   │   ├── routers/         # Endpoints REST/SSE
+│   │   ├── schemas/         # Schemas Pydantic
+│   │   ├── services/        # Serviços de negócio
+│   │   ├── config.py        # Configuração (.env)
+│   │   ├── database.py      # Sessão e criação de tabelas
+│   │   └── main.py          # Entry point FastAPI
+│   ├── tests/               # Testes pytest
+│   ├── requirements.txt
+│   └── .env                 # Configuração local (chave API, BD, etc.)
+├── frontend/
+│   └── src/
+│       ├── pages/           # Páginas da aplicação
+│       ├── components/      # Componentes reutilizáveis
+│       ├── layouts/         # AppShell (sidebar + appbar)
+│       ├── contexts/        # Auth e Theme
+│       └── services/        # Cliente API (axios)
+├── images/interfaces/       # Mockups de interface (referência de design)
+├── planos/                  # Planeamento e documentação técnica
+├── funcoes_agentes.md       # Referência das funções dos agentes
+├── start.py                 # Script de arranque único
+├── start.bat                # Arranque (Windows Batch)
+└── start.ps1                # Arranque (PowerShell)
 ```
 
 ---
 
-## 📊 Funcionalidades Principais
+## 📌 Observações
 
-| Função | Descrição |
-|--------|------------|
-| **Upload de CSVs** | Carregamento simultâneo de múltiplos ficheiros. |
-| **Perguntas em linguagem natural** | O utilizador pergunta e os agentes respondem com gráficos e textos. |
-| **Geração automática de gráficos** | Histogramas, boxplots, barras e pizza. |
-| **Interpretação dos resultados** | LLM gera explicações em tom humano. |
-| **Histórico diário** | Consultas armazenadas em SQLite, filtradas por data. |
-| **Paginação** | 10 registros por página. |
-| **Resumo geral** | AdvisorAgent gera conclusões e recomendações. |
-
----
-
-## 🧠 Exemplo de Fluxo
-```text
-Usuário: "Quais variáveis têm outliers?"
- → Orchestrator → AnomalyAgent → cálculo IQR + gráficos + explicação
-Usuário: "Resuma as descobertas anteriores."
- → Orchestrator → AdvisorAgent → resumo + recomendações + perguntas sugeridas
-```
-
----
-
-## 💾 Banco de Dados
-Armazenamento local via SQLite:
-```sql
-CREATE TABLE historico (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    usuario TEXT,
-    pergunta TEXT,
-    resposta TEXT,
-    data TEXT DEFAULT CURRENT_TIMESTAMP
-);
-```
-
----
-
-## 💡 Fallback Inteligente
-Cada agente usa o LLM como prioridade, mas tem um **modo local** (fallback) que garante resposta mesmo sem acesso à API.  
-Exemplo:
-- Se o LLM falhar → gera resumo local com cálculos estatísticos.
-- Se o Streamlit estiver offline → mantém histórico e gráficos locais.
-
----
-
-## 🧭 Licença
-Projeto desenvolvido por **Arsénio António Monjane (I2A2 - Institut d'Intelligence Artificielle Appliquée)**  
-Distribuído sob licença **MIT**.
-
----
-
-## 📘 Documentação Técnica
-Para mais detalhes sobre os agentes e o fluxo de execução, consulte o ficheiro:  
-📄 [`ARQUITETURA_SOLUCAO.md`](./ARQUITETURA_SOLUCAO.md)
+- Todos os modelos LLM ativos são **gratuitos** via OpenRouter; o custo estimado é sempre `$0.00`.
+- As tabelas são criadas automaticamente no arranque (`create_tables` em `database.py`).
+- Os uploads ficam em `backend/uploads/` e são servidos estaticamente em `/uploads`.
+- As respostas às consultas são transmitidas via **Server-Sent Events (SSE)** para atualização em tempo real do chat.
+- A base de dados SQLite é criada em `backend/csv_insight.db` na primeira execução.

@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dataset View - CSV Insight AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131b2e",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#cc4204",
+                    "on-primary-container": "#f8f7ff",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "on-tertiary-fixed": "#390c00",
+                    "surface-container": "#eaedff",
+                    "secondary-container": "#6063ee",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#07006c",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#727687",
+                    "on-tertiary-container": "#fff6f4",
+                    "on-primary-fixed": "#001849",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d2d9f4",
+                    "outline-variant": "#c2c6d8",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "primary-fixed": "#dae1ff",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "primary-container": "#0066ff",
+                    "surface-container-high": "#e2e7ff",
+                    "on-background": "#131b2e",
+                    "tertiary": "#a33200",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "surface-bright": "#faf8ff",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "error": "#ba1a1a",
+                    "secondary": "#4648d4",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#e1e0ff",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "inverse-primary": "#b3c5ff",
+                    "background": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#424656",
+                    "primary": "#0050cb",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-tint": "#0054d6",
+                    "on-secondary-container": "#fffbff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "280px",
+                    "container-padding": "32px",
+                    "max-content-width": "1200px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        .table-sticky-header th { position: sticky; top: 0; z-index: 10; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-surface border-r border-outline-variant flex flex-col p-4 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface">CSV Insight AI</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant opacity-70">Functional Sophistication</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined text-primary">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="text-label-md font-label-md">Import Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-md font-label-md">Queries</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<!-- Dataset View is Active -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg group opacity-90 scale-[0.98]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">table_chart</span>
+<span class="text-label-md font-label-md">Dataset View</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg">
+<span class="material-symbols-outlined">dark_mode</span>
+<span class="text-label-md font-label-md">Theme</span>
+</button>
+<div class="flex items-center gap-3 mt-4 px-4">
+<img class="w-10 h-10 rounded-full bg-surface-variant object-cover" data-alt="Professional corporate headshot of a data analyst in a brightly lit modern office setting, wearing a neutral grey blazer with a confident expression. Minimalist aesthetic with soft bokeh background and cool blue and white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtpLq7iEOpv3S91F86UvfYOsmDVH1tNeCMiLG3SMYpc7EORT5Jy8EeOcPJd4WG8I5jNP5DrMwxJpDe8y2I9-qJQ7KHSIAqTgPI1IRIkwFkpOyzJ6jtwjswfu9ue81ENZbGiXvoic-iRsHOfqlP2tLhwqGDV0zK511obZcWyGjvlxkPcIku4XtdIN83zfoBbdlSNmtOcxn3jdJob00ac53dm2UWfpxLKbmu9-OeOdKZfsH4Ql4L3LF-"/>
+<div class="flex flex-col">
+<span class="text-label-md font-label-md font-bold">Alex Rivers</span>
+<span class="text-label-sm font-label-sm opacity-60">Lead Analyst</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[sidebar-width] min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="flex justify-between items-center h-16 px-container-padding bg-surface border-b border-outline-variant sticky top-0 z-40">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 text-on-surface-variant text-label-sm font-label-sm">
+<span>Projects</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Vendas 2023.csv</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-full text-label-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none w-64 transition-all duration-200" placeholder="Search dataset..." type="text"/>
+</div>
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined">help_outline</span></button>
+<button class="bg-primary text-on-primary px-4 py-1.5 rounded-lg text-label-sm font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">export_notes</span>
+                        Export
+                    </button>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="flex-1 p-8 overflow-hidden flex flex-col">
+<!-- Table Controls Row -->
+<div class="mb-6 flex justify-between items-end">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Raw Dataset Explorer</h2>
+<p class="text-body-sm text-on-surface-variant">Direct view of the uploaded source with active filtering capabilities.</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-slate-50">
+<span class="material-symbols-outlined text-[18px]">filter_list</span> Filter
+                    </button>
+<button class="px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-slate-50">
+<span class="material-symbols-outlined text-[18px]">sort</span> Sort
+                    </button>
+<button class="px-3 py-1.5 bg-white border border-outline-variant rounded-lg text-label-sm flex items-center gap-2 hover:bg-slate-50">
+<span class="material-symbols-outlined text-[18px]">view_column</span> Columns
+                    </button>
+</div>
+</div>
+<!-- Main Data Table Component -->
+<div class="flex-1 bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="overflow-auto flex-1 custom-scrollbar">
+<table class="w-full text-left border-collapse table-sticky-header">
+<thead class="bg-slate-50 border-b border-outline-variant">
+<tr>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        ID
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">arrow_drop_down</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        Data Venda
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">filter_alt</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        Produto
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">filter_alt</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        Categoria
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">filter_alt</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        Quantidade
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">swap_vert</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-2">
+                                        Valor Unit. (R$)
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">swap_vert</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap text-right">
+<div class="flex items-center justify-end gap-2">
+                                        Total (R$)
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">swap_vert</span>
+</div>
+</th>
+<th class="px-4 py-3 text-label-sm font-bold text-on-surface-variant whitespace-nowrap">
+<div class="flex items-center gap-2">
+                                        Status
+                                        <span class="material-symbols-outlined text-[16px] cursor-pointer hover:text-primary">filter_alt</span>
+</div>
+</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Loopable rows simulation -->
+<tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+<td class="px-4 py-3 text-body-sm font-medium">#10293</td>
+<td class="px-4 py-3 text-body-sm">12/05/2023</td>
+<td class="px-4 py-3 text-body-sm font-bold">MacBook Pro M2</td>
+<td class="px-4 py-3 text-body-sm">Eletrônicos</td>
+<td class="px-4 py-3 text-body-sm">1</td>
+<td class="px-4 py-3 text-body-sm text-right">14.999,00</td>
+<td class="px-4 py-3 text-body-sm text-right font-bold">14.999,00</td>
+<td class="px-4 py-3 text-body-sm">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Concluído</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+<td class="px-4 py-3 text-body-sm font-medium">#10294</td>
+<td class="px-4 py-3 text-body-sm">12/05/2023</td>
+<td class="px-4 py-3 text-body-sm font-bold">Teclado Mecânico RGB</td>
+<td class="px-4 py-3 text-body-sm">Acessórios</td>
+<td class="px-4 py-3 text-body-sm">2</td>
+<td class="px-4 py-3 text-body-sm text-right">850,00</td>
+<td class="px-4 py-3 text-body-sm text-right font-bold">1.700,00</td>
+<td class="px-4 py-3 text-body-sm">
+<span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-700 text-[10px] font-bold uppercase">Pendente</span>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+<td class="px-4 py-3 text-body-sm font-medium">#10295</td>
+<td class="px-4 py-3 text-body-sm">13/05/2023</td>
+<td class="px-4 py-3 text-body-sm font-bold">Monitor Dell 27" 4K</td>
+<td class="px-4 py-3 text-body-sm">Eletrônicos</td>
+<td class="px-4 py-3 text-body-sm">3</td>
+<td class="px-4 py-3 text-body-sm text-right">3.200,00</td>
+<td class="px-4 py-3 text-body-sm text-right font-bold">9.600,00</td>
+<td class="px-4 py-3 text-body-sm">
+<span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Concluído</span>
+</td>
+</tr>
+<!-- Repeat for density -->
+<script>
+                                for(let i=0; i<15; i++) {
+                                    document.write(`
+                                        <tr class="hover:bg-primary/5 transition-colors cursor-pointer group">
+                                            <td class="px-4 py-3 text-body-sm font-medium">#${10296 + i}</td>
+                                            <td class="px-4 py-3 text-body-sm">14/05/2023</td>
+                                            <td class="px-4 py-3 text-body-sm font-bold">Licença SaaS Enterprise</td>
+                                            <td class="px-4 py-3 text-body-sm">Software</td>
+                                            <td class="px-4 py-3 text-body-sm">${Math.floor(Math.random() * 5) + 1}</td>
+                                            <td class="px-4 py-3 text-body-sm text-right">2.450,00</td>
+                                            <td class="px-4 py-3 text-body-sm text-right font-bold">2.450,00</td>
+                                            <td class="px-4 py-3 text-body-sm">
+                                                <span class="px-2 py-0.5 rounded-full bg-green-100 text-green-700 text-[10px] font-bold uppercase">Concluído</span>
+                                            </td>
+                                        </tr>
+                                    `);
+                                }
+                            </script>
+</tbody>
+</table>
+</div>
+<!-- Pagination & Bottom Controls -->
+<div class="px-4 py-3 border-t border-outline-variant bg-slate-50 flex items-center justify-between">
+<div class="flex items-center gap-4 text-label-sm text-on-surface-variant font-medium">
+<span>Mostrando 1-50 de 850.432 linhas</span>
+<div class="flex items-center gap-2">
+<span class="opacity-60">Linhas por página:</span>
+<select class="bg-transparent border-none text-label-sm font-bold focus:ring-0 p-0 cursor-pointer">
+<option>50</option>
+<option>100</option>
+<option>500</option>
+</select>
+</div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-1.5 hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">first_page</span></button>
+<button class="p-1.5 hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_left</span></button>
+<div class="px-3 flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-on-primary text-label-sm font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-variant text-label-sm">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-variant text-label-sm">3</button>
+<span class="px-2 self-center">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-variant text-label-sm">17.009</button>
+</div>
+<button class="p-1.5 hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">chevron_right</span></button>
+<button class="p-1.5 hover:bg-surface-variant rounded-lg transition-colors"><span class="material-symbols-outlined text-[20px]">last_page</span></button>
+</div>
+</div>
+</div>
+<!-- Stats Bar / Footer -->
+<footer class="mt-4 px-4 py-2 bg-surface border border-outline-variant rounded-lg flex items-center gap-6 text-label-sm text-on-surface-variant">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">view_week</span>
+<span class="font-bold">12 Colunas</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">analytics</span>
+<span class="font-bold">850k Linhas</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-primary">database</span>
+<span class="font-bold">142 MB</span>
+</div>
+<div class="ml-auto flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
+<span>Sync status: Live</span>
+</div>
+<span class="opacity-60 italic">Last modification: 2 minutes ago</span>
+</div>
+</footer>
+</div>
+</main>
+<!-- Micro-interaction Script -->
+<script>
+        document.querySelectorAll('tbody tr').forEach(row => {
+            row.addEventListener('click', () => {
+                // Flash interaction
+                row.classList.add('bg-primary-fixed');
+                setTimeout(() => {
+                    row.classList.remove('bg-primary-fixed');
+                }, 300);
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.classList.add('w-80');
+        });
+        searchInput.addEventListener('blur', () => {
+            if(searchInput.value === '') searchInput.classList.remove('w-80');
+        });
+    </script>
+</body></html>

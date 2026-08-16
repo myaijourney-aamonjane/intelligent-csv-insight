@@ -1,0 +1,330 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Custom Keyframes ──────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease both;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s ease both;
+}
+
+
+@layer base {
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #faf8ff;
+    color: #131b2e;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+  }
+}
+
+@layer components {
+
+  /* Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #c2c6d8;
+    border-radius: 10px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #727687;
+  }
+
+  /* Sidebar item */
+  .sidebar-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-label-md text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 cursor-pointer;
+  }
+
+  .sidebar-item-active {
+    @apply bg-secondary-container text-on-secondary-container opacity-90 scale-[0.98];
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-2xl border border-outline-variant shadow-card;
+  }
+
+  .card-hover {
+    @apply transition-all duration-200 hover:border-primary/30 hover:-translate-y-0.5;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-container text-on-primary-container rounded-lg text-label-md font-bold shadow-sm hover:opacity-90 active:scale-[0.98] transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 bg-white border border-outline-variant rounded-lg text-label-md font-bold text-on-surface hover:bg-surface-container transition-colors duration-200 cursor-pointer;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 text-primary text-label-md font-bold hover:bg-primary/5 rounded-lg transition-colors duration-200 cursor-pointer;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-body-md text-on-surface placeholder-on-surface-variant/50 focus:ring-2 focus:ring-primary/30 focus:border-primary outline-none transition-all duration-200;
+  }
+
+  /* Chat bubble */
+  .chat-bubble-user {
+    @apply bg-primary-container text-on-primary-container rounded-2xl rounded-tr-sm px-4 py-3;
+  }
+
+  .chat-bubble-ai {
+    @apply bg-surface-container-low border border-outline-variant rounded-2xl rounded-tl-sm px-4 py-3;
+  }
+
+  /* Badge */
+  .badge {
+    @apply px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-warning {
+    @apply bg-orange-100 text-orange-700;
+  }
+
+  .badge-primary {
+    @apply bg-secondary-container/20 text-secondary;
+  }
+
+  .badge-neutral {
+    @apply bg-outline-variant text-on-surface-variant;
+  }
+
+  /* Page header */
+  .page-header {
+    @apply mb-8;
+  }
+
+  .page-title {
+    @apply text-headline-lg text-on-surface;
+  }
+
+  .page-subtitle {
+    @apply text-body-md text-on-surface-variant mt-1;
+  }
+
+  /* Stat Card */
+  .stat-card {
+    @apply card p-6 card-hover flex flex-col gap-3;
+  }
+
+  /* Drag zone */
+  .drop-zone {
+    @apply border-2 border-dashed border-outline-variant rounded-3xl p-12 flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer;
+  }
+
+  .drop-zone-active {
+    @apply border-primary bg-primary/5;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DARK MODE — aplica quando .dark está em <html>
+   ═══════════════════════════════════════════════════════════ */
+
+/* Backgrounds principais */
+.dark body {
+  background-color: #0d1117;
+  color: #e6edf3;
+}
+
+.dark .bg-background {
+  background-color: #0d1117 !important;
+}
+
+.dark .bg-surface {
+  background-color: #161b22 !important;
+}
+
+.dark .bg-surface-container-low {
+  background-color: #21262d !important;
+}
+
+.dark .bg-surface-container {
+  background-color: #21262d !important;
+}
+
+.dark .bg-surface-container-high {
+  background-color: #30363d !important;
+}
+
+/* Texto */
+.dark .text-on-surface {
+  color: #e6edf3 !important;
+}
+
+.dark .text-on-surface-variant {
+  color: #8b949e !important;
+}
+
+.dark .text-primary {
+  color: #79b8ff !important;
+}
+
+.dark .text-secondary {
+  color: #b39ddb !important;
+}
+
+/* Bordas */
+.dark .border-outline-variant {
+  border-color: #30363d !important;
+}
+
+.dark .border-outline {
+  border-color: #444c56 !important;
+}
+
+/* Cards */
+.dark .card {
+  @apply bg-[#161b22] border-[#30363d];
+}
+
+.dark .card-hover:hover {
+  border-color: #58a6ff !important;
+}
+
+/* Sidebar e Header */
+.dark aside {
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+}
+
+.dark header {
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+}
+
+/* Botões */
+.dark .btn-primary {
+  background-color: #1f6feb !important;
+  color: #ffffff !important;
+}
+
+.dark .btn-secondary {
+  @apply bg-[#21262d] border-[#444c56] text-[#e6edf3];
+}
+
+.dark .btn-ghost {
+  color: #79b8ff !important;
+}
+
+.dark .btn-ghost:hover {
+  background-color: rgba(121, 184, 255, 0.08) !important;
+}
+
+/* Inputs e Selects */
+.dark .input {
+  @apply bg-[#21262d] border-[#444c56] text-[#e6edf3];
+}
+
+.dark select {
+  background-color: #21262d !important;
+  border-color: #444c56 !important;
+  color: #e6edf3 !important;
+}
+
+/* Chat bubbles */
+.dark .chat-bubble-user {
+  background-color: #1f4068 !important;
+  color: #e6edf3 !important;
+}
+
+.dark .chat-bubble-ai {
+  @apply bg-[#21262d] border-[#30363d];
+}
+
+/* Badges */
+.dark .badge-neutral {
+  background-color: #30363d !important;
+  color: #8b949e !important;
+}
+
+/* Stat cards */
+.dark .stat-card {
+  background-color: #161b22 !important;
+  border-color: #30363d !important;
+}
+
+/* Sidebar items */
+.dark .sidebar-item {
+  color: #8b949e !important;
+}
+
+.dark .sidebar-item:hover {
+  background-color: #21262d !important;
+  color: #e6edf3 !important;
+}
+
+.dark .sidebar-item-active {
+  background-color: #1f4068 !important;
+  color: #e6edf3 !important;
+  opacity: 1 !important;
+}
+
+/* Drop zone */
+.dark .drop-zone {
+  border-color: #444c56 !important;
+}
+
+.dark .drop-zone:hover {
+  border-color: #58a6ff !important;
+}

@@ -1,0 +1,8 @@
+{
+  "name": "csv-insight-ai",
+  "version": "1.0.0",
+  "description": "CSV Insight AI Platform",
+  "scripts": {
+    "start": "python start.py"
+  }
+}

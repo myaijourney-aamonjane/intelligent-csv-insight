@@ -1,0 +1,62 @@
+# Phase 6 – UX & Polish
+
+Implement the improvements listed in CHK2600005: toast notifications, skeleton loaders, confirm-delete dialogs, and export polish. All changes are **frontend-only**.
+
+---
+
+## Proposed Changes
+
+### 1. Toast Notification System
+
+#### [NEW] `src/components/Toast.tsx`
+Global lightweight toast component (success / error / info). Uses a React context + `useReducer` to queue messages that auto-dismiss after 3 s. Renders a fixed overlay at `bottom-right`.
+
+#### [MODIFY] [src/App.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/App.tsx)
+Wrap the app with `<ToastProvider>` so any page can call `useToast()`.
+
+---
+
+### 2. Skeleton Loaders
+
+#### [NEW] `src/components/Skeleton.tsx`
+Reusable animated skeleton block (shimmer effect via CSS `@keyframes`). Accepts `width`, `height`, `className` props.
+
+#### [MODIFY] [src/pages/Dashboard.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/pages/Dashboard.tsx)
+Replace current spinner with `<SkeletonStatCard />` × 4 + `<SkeletonDatasetRow />` × 3 while `isLoading`.
+
+#### [MODIFY] [src/pages/History.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/pages/History.tsx)
+Replace spinner with `<SkeletonHistoryRow />` × 5 while `isLoading`.
+
+#### [MODIFY] [src/pages/DatasetView.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/pages/DatasetView.tsx)
+Replace spinner with a skeleton table (header + 8 shimmer rows) while `isLoading`.
+
+---
+
+### 3. Confirm-Delete Dialogs
+
+#### [NEW] `src/components/ConfirmDialog.tsx`
+Modal dialog with backdrop. Props: `open`, `title`, `message`, `onConfirm`, `onCancel`.
+
+#### [MODIFY] [src/pages/Dashboard.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/pages/Dashboard.tsx)
+`onDelete` now opens `ConfirmDialog` instead of deleting immediately. On confirm, calls `deleteMut.mutate()` + fires a toast success.
+
+#### [MODIFY] [src/pages/History.tsx](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/frontend/src/pages/History.tsx)
+Same pattern: confirm before deleting a history entry, then toast success.
+
+---
+
+### 4. Toast Feedback on Mutations
+
+After every mutation (delete dataset, delete history, upload success) the page calls `useToast()` to show a branded success/error message.
+
+---
+
+## Verification Plan
+
+### Manual Verification (browser at `http://localhost:5173`)
+
+1. **Skeletons** — Navigate to Dashboard / History / Dataset View with a slow network (DevTools → Network throttle to "Slow 3G"). Confirm shimmer skeletons appear instead of spinners.
+2. **Toast success** — On Dashboard, delete a dataset → confirm dialog appears → confirm → dataset disappears + green toast shows bottom-right → auto-dismisses after 3 s.
+3. **Toast error** — Simulate error by stopping backend and performing an action → red toast appears.
+4. **Confirm dialog cancel** — Click delete → confirm dialog appears → click Cancel → nothing is deleted.
+5. **Upload toast** — Import a ZIP successfully → green toast "Dataset importado com sucesso".

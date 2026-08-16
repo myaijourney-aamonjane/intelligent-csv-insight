@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+
+<html class="light" lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-surface": "#131b2e",
+                    "inverse-on-surface": "#eef0ff",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-container": "#cc4204",
+                    "on-primary-container": "#f8f7ff",
+                    "surface-container-highest": "#dae2fd",
+                    "on-tertiary-fixed-variant": "#832600",
+                    "on-tertiary-fixed": "#390c00",
+                    "surface-container": "#eaedff",
+                    "secondary-container": "#6063ee",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#07006c",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#727687",
+                    "on-tertiary-container": "#fff6f4",
+                    "on-primary-fixed": "#001849",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-dim": "#d2d9f4",
+                    "outline-variant": "#c2c6d8",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "primary-fixed": "#dae1ff",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "primary-container": "#0066ff",
+                    "surface-container-highest": "#dae2fd",
+                    "surface-container-high": "#e2e7ff",
+                    "on-background": "#131b2e",
+                    "tertiary": "#a33200",
+                    "primary-fixed-dim": "#b3c5ff",
+                    "surface-bright": "#faf8ff",
+                    "tertiary-fixed-dim": "#ffb59d",
+                    "on-primary-fixed-variant": "#003fa4",
+                    "error": "#ba1a1a",
+                    "secondary": "#4648d4",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#e1e0ff",
+                    "surface": "#faf8ff",
+                    "inverse-surface": "#283044",
+                    "inverse-primary": "#b3c5ff",
+                    "background": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#424656",
+                    "primary": "#0050cb",
+                    "surface-container-low": "#f2f3ff",
+                    "surface-tint": "#0054d6",
+                    "on-secondary-container": "#fffbff",
+                    "error-container": "#ffdad6"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar-width": "280px",
+                    "container-padding": "32px",
+                    "max-content-width": "1200px",
+                    "gutter": "24px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500"}],
+                    "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-item-active {
+            opacity: 0.9;
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden">
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[280px] bg-surface border-r border-outline-variant flex flex-col p-4 z-50">
+<div class="mb-8 px-4">
+<h1 class="text-headline-sm font-headline-sm font-bold text-on-surface">CSV Insight AI</h1>
+<p class="text-label-sm font-label-sm text-on-surface-variant opacity-70">Functional Sophistication</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="text-label-md font-label-md">Import Data</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">chat</span>
+<span class="text-label-md font-label-md">Queries</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="text-label-md font-label-md">History</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg group" href="#">
+<span class="material-symbols-outlined">table_chart</span>
+<span class="text-label-md font-label-md">Dataset View</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg sidebar-item-active" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto border-t border-outline-variant pt-4">
+<button class="w-full flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high transition-colors duration-200 rounded-lg" id="themeToggle">
+<span class="material-symbols-outlined">dark_mode</span>
+<span class="text-label-md font-label-md">Theme</span>
+</button>
+</div>
+</aside>
+<!-- Top AppBar Shell -->
+<header class="fixed top-0 left-[280px] w-[calc(100%-280px)] h-16 bg-surface border-b border-outline-variant flex justify-between items-center px-container-padding z-40">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant text-label-sm font-label-sm">Dashboard</span>
+<span class="material-symbols-outlined text-label-sm">chevron_right</span>
+<span class="text-primary font-bold text-label-sm">Settings</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors">help_outline</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A professional close-up headshot of a software engineer in a clean, brightly lit modern office environment. The person is wearing a neutral-toned smart-casual outfit. Soft natural light creates a friendly and approachable mood, adhering to a minimalist aesthetic with a soft-focus office background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDy4m3KV308vcOMBBW1OlyL59bRYB-Z_fXXeiZF7ZxBcfHB2SWgq-OQQytHiMvr2kd-vSCu7TRuKSV9byWNFh-UcchwkpwXvAtgjTnbT3cyfk7_myU3zzUADMw0BSWBmDqdmjAuJ3e5UrPl6agMHKOefdNmKzOfZJsUlfGH8rhJcKB5ZHxLJWZaS7PxcIDsr8dqcKR4RkC4_EvKXHPB0Uy0XruS1F7Jq85zuE3qF-LpFd5Ixskr1VNl"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[280px] mt-16 p-container-padding max-w-screen-xl">
+<header class="mb-10">
+<h2 class="text-headline-lg font-headline-lg text-on-surface">Configurações</h2>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2">Gerencie as preferências da sua conta, modelos de IA e chaves de acesso.</p>
+</header>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Side: Tabs / Categories -->
+<div class="col-span-12 lg:col-span-3 space-y-2">
+<button class="w-full text-left px-4 py-3 bg-primary-container text-on-primary-container rounded-lg font-label-md flex items-center gap-3">
+<span class="material-symbols-outlined">tune</span> Geral
+                </button>
+<button class="w-full text-left px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md flex items-center gap-3">
+<span class="material-symbols-outlined">key</span> API Keys
+                </button>
+<button class="w-full text-left px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md flex items-center gap-3">
+<span class="material-symbols-outlined">smart_toy</span> Agentes
+                </button>
+<button class="w-full text-left px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md flex items-center gap-3">
+<span class="material-symbols-outlined">security</span> Segurança
+                </button>
+<button class="w-full text-left px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors rounded-lg font-label-md flex items-center gap-3">
+<span class="material-symbols-outlined">notifications</span> Notificações
+                </button>
+</div>
+<!-- Right Side: Content Area -->
+<div class="col-span-12 lg:col-span-9 space-y-8">
+<!-- General Settings Card -->
+<section class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm">
+<h3 class="text-headline-sm font-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span> 
+                        Preferências Gerais
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- AI Model -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider">Modelo de IA</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none cursor-pointer">
+<option>GPT-4 Turbo (OpenAI)</option>
+<option>Gemini 1.5 Pro (Google)</option>
+<option>Claude 3.5 Sonnet (Anthropic)</option>
+<option>Llama 3 (Meta)</option>
+</select>
+</div>
+<!-- Language -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider">Idioma</label>
+<select class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none cursor-pointer">
+<option>Português (Brasil)</option>
+<option>English (US)</option>
+<option>Español</option>
+</select>
+</div>
+<!-- Data Limit -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider">Limite de Importação</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 text-body-md focus:ring-2 focus:ring-primary focus:border-transparent outline-none" placeholder="100,000" type="number" value="100000"/>
+<span class="absolute right-4 top-1/2 -translate-y-1/2 text-label-sm text-outline">linhas</span>
+</div>
+</div>
+<!-- Theme Toggle -->
+<div class="space-y-2">
+<label class="text-label-sm font-label-sm text-on-surface-variant block uppercase tracking-wider">Interface</label>
+<div class="flex items-center justify-between bg-surface-container-low border border-outline-variant rounded-lg px-4 py-3">
+<span class="text-body-md">Modo Escuro</span>
+<button aria-checked="false" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-outline-variant" id="darkModeBtn" role="switch">
+<span aria-hidden="true" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out translate-x-0"></span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- API Keys Card -->
+<section class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-headline-sm font-headline-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">key</span> 
+                            API Keys
+                        </h3>
+<button class="text-primary font-label-md hover:underline">+ Nova Chave</button>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">terminal</span>
+</div>
+<div>
+<p class="text-label-md font-bold">OpenAI API Key</p>
+<p class="text-body-sm font-mono text-on-surface-variant">sk-•••••••••••••••••4a2f</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+</button>
+<button class="p-2 hover:bg-error-container text-error rounded-full transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between p-4 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 rounded-lg bg-surface-variant flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">cloud</span>
+</div>
+<div>
+<p class="text-label-md font-bold">Google Cloud Key</p>
+<p class="text-body-sm font-mono text-on-surface-variant">gc-•••••••••••••••••8k99</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">visibility</span>
+</button>
+<button class="p-2 hover:bg-error-container text-error rounded-full transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Agents Management -->
+<section class="bg-white rounded-xl border border-outline-variant p-6 shadow-sm">
+<h3 class="text-headline-sm font-headline-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">smart_toy</span> 
+                        Agentes Ativos
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 border border-outline-variant rounded-xl flex items-center gap-4 hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">query_stats</span>
+</div>
+<div class="flex-1">
+<h4 class="text-label-md font-bold">Data Analyst Pro</h4>
+<p class="text-body-sm text-on-surface-variant">Focado em tendências de mercado</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-secondary-container/10 text-secondary text-[10px] rounded uppercase font-bold">Ativo</span>
+<button class="material-symbols-outlined text-on-surface-variant text-sm">more_vert</button>
+</div>
+</div>
+<div class="p-4 border border-outline-variant rounded-xl flex items-center gap-4 hover:border-primary/30 transition-colors">
+<div class="w-12 h-12 rounded-full bg-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container">security</span>
+</div>
+<div class="flex-1">
+<h4 class="text-label-md font-bold">Privacy Guard</h4>
+<p class="text-body-sm text-on-surface-variant">Anonimização de dados sensíveis</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="px-2 py-0.5 bg-outline-variant text-on-surface-variant text-[10px] rounded uppercase font-bold">Pausado</span>
+<button class="material-symbols-outlined text-on-surface-variant text-sm">more_vert</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Footer -->
+<div class="flex items-center justify-end gap-4 pt-4 border-t border-outline-variant">
+<button class="px-6 py-3 border border-outline-variant rounded-lg text-label-md font-bold text-on-surface hover:bg-surface-container transition-colors">Descartar</button>
+<button class="px-8 py-3 bg-primary-container text-on-primary-container rounded-lg text-label-md font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">Salvar Alterações</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Micro-interaction Scripts -->
+<script>
+        // Simple Theme Toggle Interaction
+        const darkBtn = document.getElementById('darkModeBtn');
+        let isDark = false;
+        
+        darkBtn.addEventListener('click', () => {
+            isDark = !isDark;
+            const circle = darkBtn.querySelector('span');
+            if(isDark) {
+                darkBtn.classList.replace('bg-outline-variant', 'bg-primary');
+                circle.classList.replace('translate-x-0', 'translate-x-5');
+                document.documentElement.classList.add('dark');
+            } else {
+                darkBtn.classList.replace('bg-primary', 'bg-outline-variant');
+                circle.classList.replace('translate-x-5', 'translate-x-0');
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        const sidebarThemeBtn = document.getElementById('themeToggle');
+        sidebarThemeBtn.addEventListener('click', () => {
+            darkBtn.click();
+        });
+    </script>
+</body></html>

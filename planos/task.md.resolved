@@ -1,0 +1,57 @@
+# CSV Insight AI – Task Checklist
+
+## Phase 1 – Project Scaffold & Foundation
+- [x] Create Vite + React + TypeScript frontend project
+- [x] Create FastAPI + Python backend project
+- [x] Configure project dependencies (frontend + backend)
+- [x] Set up environment variables ([.env](file:///d:/Projectos/I2A2/Labs/CSV%20Insight%20AI/.env)) in both layers
+- [ ] Copy logo & integrate design system tokens
+
+## Phase 2 – Backend Core
+- [x] SQLite database schema + SQLAlchemy models
+  - [x] datasets table
+  - [x] chat_sessions table
+  - [x] messages table
+  - [x] query_history table
+- [x] Database abstraction layer (repository pattern)
+- [x] FastAPI app structure (routers, services, config)
+- [x] File upload endpoint (ZIP ingestion)
+- [x] Dataset management endpoints (CRUD)
+- [x] Query history endpoints
+- [ ] Static file serving for charts/exports
+
+## Phase 3 – AI Agents (LangChain + CrewAI)
+- [x] Upload Agent – validate, extract, index ZIP
+- [x] Data Understanding Agent – parse Data Dictionary, build metadata
+- [x] Query Interpretation Agent – parse natural language
+- [x] Data Analysis Agent – Pandas + LangChain Tools
+- [x] Visualization Agent – decide output format
+- [x] Insight Agent – auto-generate observations
+- [x] CrewAI orchestrator (crew.py)
+- [x] OpenRouter/Gemini LLM integration
+
+## Phase 4 – Frontend Pages
+- [x] Design system CSS (tokens, layout, Tailwind config)
+- [x] Navigation Sidebar + Header layout (AppShell)
+- [x] Dashboard page (stat cards + recent datasets)
+- [x] Import Data page (ZIP dropzone + SSE progress)
+- [x] Intelligent Query page (split-panel chat + Recharts)
+- [x] Dataset View page (paginated CSV preview)
+- [x] History page (query log table + open/delete)
+- [x] Settings page (LLM model, API keys, agent status)
+- [x] Theme Switcher (Dark/Light mode context)oggle
+
+## Phase 5 – Integration & Polish
+- [ ] Frontend ↔ Backend API wiring (React Query)
+- [ ] WebSocket / SSE for streaming agent responses
+- [ ] Chart rendering (Recharts or Chart.js)
+- [ ] PDF / Excel export
+- [ ] Error boundaries & loading states
+- [ ] Responsive layout & accessibility
+
+## Phase 6 – Verification
+- [ ] Run frontend dev server – verify all pages render
+- [ ] Test ZIP upload & processing
+- [ ] Test natural language query end-to-end
+- [ ] Test history, dataset view, settings
+- [ ] Create walkthrough artifact
